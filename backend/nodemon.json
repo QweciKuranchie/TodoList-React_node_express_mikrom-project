@@ -1,0 +1,6 @@
+{
+  "watch": ["*.ts", "src/**/*.ts", "entities/**/*.ts", "middleware/**/*.ts"],
+  "ext": ".ts,.js",
+  "ignore": [".git", "node_modules/**/node_modules"],
+  "exec": "ts-node server.ts"
+}

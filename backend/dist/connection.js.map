@@ -1,0 +1,1 @@
+{"version":3,"file":"connection.js","sourceRoot":"","sources":["../connection.ts"],"names":[],"mappings":";;;;;;AAAA,4CAAmB;AACnB,MAAM,EAAE,IAAI,GAAG,GAAG,YAAE,CAAA;AAEpB,MAAM,IAAI,GAAG,IAAI,IAAI,CAAC;IAClB,IAAI,EAAE,UAAU;IAChB,QAAQ,EAAE,UAAU;IACpB,IAAI,EAAE,WAAW;IACjB,IAAI,EAAE,IAAI;IACV,QAAQ,EAAE,YAAY;CACzB,CAAC,CAAA;AAEO,oBAAI"}
