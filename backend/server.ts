@@ -8,6 +8,10 @@ import tasksRouter from "./routers/task.router";
 import userRouter from "./routers/user.router";
 import dataBaseConfig from "./helpers/db.helper";
 import { sendWelcomeEmail } from "./helpers/email.helper";
+import dotenv from "dotenv";
+
+// Load environment variables from .env file
+dotenv.config();
 
 const jwt = require("jsonwebtoken");
 
