@@ -28,15 +28,27 @@ const port: number = 3001; // Changed to 3001 since React will use 3000
 const RESET_TOKEN_TTL_MINUTES = Number(process.env.RESET_TOKEN_TTL_MINUTES ?? 60);
 const APP_BASE_URL = process.env.APP_BASE_URL || "http://localhost:3000";
 
-// Configure CORS
-app.use(
-  cors({
-    origin: "http://localhost:3000", // React app address
-    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
-    credentials: true,
-  })
-);
+// Manual CORS and logging - TOP PRIORITY
+app.use((req, res, next) => {
+  console.log(`[CORS-DEBUG] ${req.method} ${req.url} - Origin: ${req.headers.origin}`);
+  
+  // Set CORS headers manually
+  res.header("Access-Control-Allow-Origin", "http://localhost:3000");
+  res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, PATCH, OPTIONS");
+  res.header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With");
+  res.header("Access-Control-Allow-Credentials", "true");
+  
+  // Handle preflight
+  if (req.method === "OPTIONS") {
+    console.log(`[CORS-DEBUG] Handled OPTIONS preflight for ${req.url}`);
+    return res.sendStatus(200);
+  }
+  
+  next();
+});
+
+// Remove old cors middleware to avoid conflict
+// app.use(cors(...));
 
 let routesConfigured = false;
 
@@ -46,11 +58,7 @@ export function configureRoutes() {
   // Middlewares first
   app.use(bodyParser.json());
 
-  // simple request logger
-  app.use((req, res, next) => {
-    console.log(`[req] ${req.method} ${req.originalUrl}`);
-    next();
-  });
+  // simple request logger (already at top)
 
   // Auth routes (no auth middleware needed)
   app.post("/login", async (req, res, next) => {

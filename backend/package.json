@@ -6,7 +6,7 @@
   "scripts": {
     "test": "jest --runInBand",
     "start": "nodemon --exec ts-node server.ts",
-    "dev": "nodemon --watch '*.ts' --exec 'ts-node' server.ts",
+    "dev": "nodemon --watch *.ts --exec ts-node server.ts",
     "build": "tsc",
     "migration:create": "npx mikro-orm migration:create",
     "migration:up": "npx mikro-orm migration:up",
