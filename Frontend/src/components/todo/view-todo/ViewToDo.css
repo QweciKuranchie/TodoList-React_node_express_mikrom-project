@@ -78,6 +78,12 @@
   line-height: 1.6;
 }
 
+.task-owner {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin: 0 0 0.75rem 0;
+}
+
 .task-id {
   display: inline-flex;
   align-items: center;

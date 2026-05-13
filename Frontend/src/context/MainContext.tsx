@@ -1,6 +1,7 @@
 import { createContext, useState, useEffect, useCallback } from "react";
 import { authHelper } from "../helpers/auth.helper";
 import { TOKEN_KEY } from "../constantes";
+import { clearTokens } from "../helpers/api.helper";
 
 export const MainContext = createContext(null);
 
@@ -27,7 +28,7 @@ export const MainProvider = ({ children }) => {
     } else {
       setIsAuthenticated(false);
       setUser(null);
-      localStorage.removeItem(TOKEN_KEY);
+      clearTokens();
     }
     setLoading(false);
   }, [getUser]);
@@ -37,9 +38,9 @@ export const MainProvider = ({ children }) => {
   }, [refreshUser]);
 
   const logout = () => {
+    authHelper.logout();
     setIsAuthenticated(false);
     setUser(null);
-    localStorage.removeItem(TOKEN_KEY);
   };
 
   return (

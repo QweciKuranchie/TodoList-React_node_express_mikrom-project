@@ -1,9 +1,7 @@
 import { EntityRepository } from "@mikro-orm/core";
 import { UserEntity } from "entities/user.entity";
 import { Request, Response, NextFunction } from "express";
-import jwt from "jsonwebtoken";
-
-const SECRET_KEY = "secretkeyappearshere";
+import { verifyAccessToken } from "../helpers/token.helper";
 
 export const auth = async (
   req: Request,
@@ -18,12 +16,13 @@ export const auth = async (
       return res.status(401).json({ message: "Authentication required" });
     }
 
-    const decodedToken = jwt.verify(token, SECRET_KEY) as {
-      userId: number;
-      email: string;
-    };
+    const decodedToken = verifyAccessToken(token);
 
-    const existing = await dbuser!.findOne({ email: decodedToken.email });
+    if (decodedToken.tokenType !== "access") {
+      return res.status(401).json({ message: "Invalid or expired token" });
+    }
+
+    const existing = await dbuser!.findOne({ id: decodedToken.userId });
     if (!existing) {
       return res.status(400).json({
         success: false,
@@ -42,7 +41,7 @@ export const auth = async (
 declare global {
   namespace Express {
     interface Request {
-      user?: { userId: number; email: string };
+      user?: UserEntity;
     }
   }
 }

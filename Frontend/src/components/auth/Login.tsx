@@ -3,7 +3,7 @@ import "./Auth.css";
 import { authHelper } from "../../helpers/auth.helper";
 import { useAuthContext } from "../hooks/useAuthContext";
 
-function Login({ onToggleForm }) {
+function Login({ onToggleForm, onForgot }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -54,6 +54,13 @@ function Login({ onToggleForm }) {
             />
           </div>
           <button type="submit">Sign In</button>
+          <button
+            type="button"
+            onClick={onForgot}
+            className="toggle-button"
+          >
+            Forgot password?
+          </button>
           <button
             type="button"
             onClick={onToggleForm}

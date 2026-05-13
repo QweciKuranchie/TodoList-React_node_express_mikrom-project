@@ -28,6 +28,10 @@ export interface EmailOptions {
 
 export const sendEmail = async (options: EmailOptions): Promise<void> => {
   try {
+    if (process.env.NODE_ENV === "test") {
+      console.log(`[Email] Skipping email in test: ${options.subject}`);
+      return;
+    }
     const mailOptions = {
       from: process.env.MAIL_FROM || "noreply@express-app.com",
       to: options.to,
@@ -86,7 +90,7 @@ export const sendWelcomeEmail = async (email: string): Promise<void> => {
       <body>
         <div class="container">
           <div class="header">
-            <h1>Welcome to Express App!</h1>
+            <h1>Welcome to TODO App!</h1>
           </div>
           <div class="content">
             <p>Hello,</p>
@@ -94,10 +98,10 @@ export const sendWelcomeEmail = async (email: string): Promise<void> => {
             <p>Your account has been successfully created with the email address: <strong>${email}</strong></p>
             <p>You can now log in and start using our application.</p>
             <p>If you have any questions or need assistance, please don't hesitate to contact us.</p>
-            <p>Best regards,<br>The Express App Team</p>
+            <p>Best regards</p>
           </div>
           <div class="footer">
-            <p>&copy; 2025 Express App. All rights reserved.</p>
+            <p>&copy; 2025. All rights reserved.</p>
           </div>
         </div>
       </body>
@@ -106,7 +110,83 @@ export const sendWelcomeEmail = async (email: string): Promise<void> => {
 
   await sendEmail({
     to: email,
-    subject: "Welcome to Express App - Account Created Successfully",
+    subject: "Welcome to TODO App - Account Created Successfully",
+    html: htmlContent,
+  });
+};
+
+export const sendPasswordResetEmail = async (
+  email: string,
+  resetLink: string
+): Promise<void> => {
+  const htmlContent = `
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <style>
+          body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+          }
+          .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+          }
+          .header {
+            background-color: #111827;
+            color: white;
+            padding: 16px;
+            border-radius: 5px 5px 0 0;
+            text-align: center;
+          }
+          .content {
+            padding: 20px;
+          }
+          .button {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 12px 18px;
+            background-color: #6366f1;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+          }
+          .footer {
+            background-color: #f9f9f9;
+            padding: 10px;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            border-top: 1px solid #ddd;
+          }
+        </style>
+      </head>
+      <body>
+        <div class="container">
+          <div class="header">
+            <h2>Password Reset</h2>
+          </div>
+          <div class="content">
+            <p>We received a request to reset your password.</p>
+            <p>If you made this request, click the button below to set a new password:</p>
+            <p><a class="button" href="${resetLink}">Reset Password</a></p>
+            <p>If you did not request this, you can safely ignore this email.</p>
+          </div>
+          <div class="footer">
+            <p>&copy; 2026 TODO App. All rights reserved.</p>
+          </div>
+        </div>
+      </body>
+    </html>
+  `;
+
+  await sendEmail({
+    to: email,
+    subject: "Reset your password",
     html: htmlContent,
   });
 };
